@@ -496,8 +496,37 @@
             .catch(function () {});
     }
 
+    // Enlace directo a un producto (lo usa el catálogo de Meta): catalogo.html?producto=SKU|NOMBRE
+    function abrirProductoDelEnlace() {
+        var buscado = new URLSearchParams(window.location.search).get("producto");
+        if (!buscado) return;
+        buscado = String(buscado).trim().toUpperCase();
+        var skuBuscado = buscado.split("|")[0];
+        var intentos = 0;
+        // Espera la lista propia de la página (sus id son los que usa la ventana del producto)
+        function listaDeLaPagina() {
+            try { if (typeof listaProductosGlobal !== "undefined" && listaProductosGlobal.length) return true; } catch (e) {}
+            try { if (typeof productosCargados !== "undefined" && productosCargados.length) return true; } catch (e) {}
+            return false;
+        }
+        (function probar() {
+            intentos++;
+            if (!listaDeLaPagina() && intentos < 60) { setTimeout(probar, 250); return; }
+            var lista = productosSinRepetir();
+            if (!lista.length) return;
+            var p = lista.find(function (x) { return clavePrecioDe(x) === buscado; });
+            // Solo por referencia si es la única con ese SKU (hay SKUs repetidos en productos distintos)
+            if (!p) {
+                var mismoSku = lista.filter(function (x) { return claveSku(x) === skuBuscado; });
+                if (mismoSku.length === 1 && !buscado.split("|")[1]) p = mismoSku[0];
+            }
+            if (p) setTimeout(function () { abrirProducto(p); }, 150);
+        })();
+    }
+
     /* ---------- 5. Inicio ---------- */
     function iniciar() {
+        abrirProductoDelEnlace();
         crearCarritoFlotante();
 
         var temporizador;

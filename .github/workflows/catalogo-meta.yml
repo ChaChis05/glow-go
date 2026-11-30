@@ -1,0 +1,52 @@
+# Regenera el catálogo de Meta (catalogo-meta.csv + meta-img/) para que Facebook,
+# Instagram y WhatsApp tengan siempre los mismos precios, fotos y agotados que la web.
+name: Catálogo Meta
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - catalogo.csv
+      - agotados-distribuidor.json
+      - herramientas/catalogo_meta.py
+      - "IMAGENES PRODUCTOS/**"
+      - "IMAGENES PRODUCTOS 2/**"
+  schedule:
+    - cron: "17 */6 * * *"   # cada 6 horas (precios y agotados que se cambian en el panel)
+  workflow_dispatch:          # botón "Run workflow" para actualizarlo a mano
+
+permissions:
+  contents: write
+
+concurrency:
+  group: catalogo-meta
+  cancel-in-progress: false
+
+jobs:
+  generar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar Pillow
+        run: pip install pillow
+
+      - name: Generar catálogo
+        run: python3 herramientas/catalogo_meta.py --estricto
+
+      - name: Guardar cambios
+        run: |
+          git add catalogo-meta.csv meta-img
+          if git diff --cached --quiet; then
+            echo "Sin cambios en el catálogo de Meta."
+            exit 0
+          fi
+          git config user.name "glow-go-bot"
+          git config user.email "glow-go-bot@users.noreply.github.com"
+          git commit -m "Actualizar catálogo de Meta"
+          git pull --rebase origin main
+          git push
