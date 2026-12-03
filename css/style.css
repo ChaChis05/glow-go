@@ -8,3 +8,6 @@ body {
 .group:hover button {
     opacity: 1 !important;
 }
+/* Celular: las palabras largas de los nombres de producto bajan de línea y nada se sale de la pantalla */
+h1, h2, h3, h4, p { overflow-wrap: break-word; word-break: break-word; }
+html, body { overflow-x: clip; }

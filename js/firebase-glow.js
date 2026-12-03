@@ -17,6 +17,7 @@ import {
 const refAgotados = doc(db, "config", "agotados");
 
 let listaActual = [];
+let forzadosActual = [];   // claves (SKU|NOMBRE) que la administradora marcó agotadas aunque Emprendered las tenga
 let esAdmin = false;                                         // sesión de Firebase de la administradora
 let editando = localStorage.getItem("glowEdicion") !== "0";  // interruptor de edición (se recuerda en este dispositivo)
 
@@ -46,12 +47,13 @@ estilo.textContent = `
 document.head.appendChild(estilo);
 
 /* ---------- Lista de agotados en tiempo real ---------- */
-function aplicarLista(lista, intento = 0) {
+function aplicarLista(lista, forzados, intento = 0) {
     listaActual = lista;
+    forzadosActual = forzados;
     if (typeof window.glowActualizarAgotados === "function") {
-        window.glowActualizarAgotados(lista);
+        window.glowActualizarAgotados(lista, forzados);
     } else if (intento < 25) {
-        setTimeout(() => aplicarLista(lista, intento + 1), 200);
+        setTimeout(() => aplicarLista(lista, forzados, intento + 1), 200);
     }
 }
 
@@ -59,7 +61,7 @@ onSnapshot(
     refAgotados,
     (snap) => {
         const datos = snap.exists() ? snap.data() : {};
-        aplicarLista(Array.isArray(datos.skus) ? datos.skus : []);
+        aplicarLista(Array.isArray(datos.skus) ? datos.skus : [], Array.isArray(datos.forzadosAgotado) ? datos.forzadosAgotado : []);
     },
     (err) => console.error("No se pudo leer la lista de agotados:", err)
 );
@@ -113,11 +115,21 @@ document.addEventListener("click", async (e) => {
     e.preventDefault();
     e.stopPropagation();
 
-    const estadoDist = typeof window.glowEstadoDistribuidor === "function" ? window.glowEstadoDistribuidor(barra.dataset.clave) : "";
-    if (estadoDist) {
-        alert(estadoDist === "agotado"
-            ? "Este producto está AGOTADO en Emprendered. Su estado se sincroniza con el distribuidor."
-            : "Este producto está DISPONIBLE en Emprendered. Su estado se sincroniza con el distribuidor.");
+    const clave = barra.dataset.clave || "";
+    const estadoDist = typeof window.glowEstadoDistribuidor === "function" ? window.glowEstadoDistribuidor(clave) : "";
+    if (estadoDist === "agotado") {
+        alert("Este producto está AGOTADO en Emprendered, por eso no se puede marcar como disponible.");
+        return;
+    }
+    if (estadoDist === "disponible") {
+        // La administradora puede marcarlo AGOTADO aunque Emprendered lo tenga (y volver a quitarle la marca)
+        const forzado = forzadosActual.includes(clave);
+        try {
+            await setDoc(refAgotados, { forzadosAgotado: forzado ? arrayRemove(clave) : arrayUnion(clave) }, { merge: true });
+        } catch (err) {
+            console.error(err);
+            alert("No se pudo guardar el cambio. Verifica que iniciaste sesión como administradora y que las reglas de Firestore estén publicadas.");
+        }
         return;
     }
 
