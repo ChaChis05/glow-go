@@ -43,7 +43,6 @@
 const categoriasOficiales = [
     { nombre: "BARBERIA E INSUMOS" },
     { nombre: "BELLEZA" },
-    { nombre: "NAVIDAD" },
     { nombre: "CACHARRERÍA" },
     { nombre: "FUTBOL 1.1" },
     { nombre: "ACCESORIOS" },
@@ -184,6 +183,39 @@ window.toggleMenuCategoriasHeader = function() {
     const dropdown = document.getElementById("dropdown-categorias-header");
     if (dropdown) dropdown.classList.toggle("hidden");
 };
+
+// En celular el menú de Categorías se ajusta al ancho de la pantalla (no se sale por los lados)
+(function () {
+    function ajustar() {
+        const d = document.getElementById("dropdown-categorias-header");
+        if (!d) return;
+        const props = ["position", "top", "left", "right", "width", "maxWidth", "maxHeight", "marginTop"];
+        if (d.classList.contains("hidden") || window.innerWidth >= 640) {
+            props.forEach(k => { d.style[k] = ""; });
+            return;
+        }
+        const btn = d.parentElement ? d.parentElement.querySelector("[onclick*='toggleMenuCategoriasHeader']") : null;
+        const arriba = Math.round((btn || d.parentElement).getBoundingClientRect().bottom + 8);
+        d.style.position = "fixed";
+        d.style.top = arriba + "px";
+        d.style.left = "0.75rem";
+        d.style.right = "0.75rem";
+        d.style.width = "auto";
+        d.style.maxWidth = "none";
+        d.style.marginTop = "0";
+        d.style.maxHeight = "min(20rem, calc(100vh - " + (arriba + 12) + "px))";
+    }
+    function iniciar() {
+        const d = document.getElementById("dropdown-categorias-header");
+        if (!d) return;
+        new MutationObserver(ajustar).observe(d, { attributes: true, attributeFilter: ["class"] });
+        window.addEventListener("resize", ajustar);
+        window.addEventListener("scroll", ajustar, { passive: true });
+        ajustar();
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", iniciar);
+    else iniciar();
+})();
 
 function renderizarMenuHeader() {
     const dropdown = document.getElementById("dropdown-categorias-header");

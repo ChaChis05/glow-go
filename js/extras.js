@@ -131,6 +131,7 @@
     var AGOTADOS = new Set();          // marcados a mano por la administradora (Firestore)
     var AGOTADOS_DIST = new Set();     // agotados en Emprendered (archivo agotados-distribuidor.json)
     var DISPONIBLES_DIST = new Set();  // con existencias en Emprendered (mandan sobre la marca manual)
+    var FORZADOS = new Set();          // marcados AGOTADO a mano por la administradora aunque Emprendered sí los tenga
 
     function clavePrecioDe(p) {
         return (p && typeof window.glowClavePrecio === "function") ? window.glowClavePrecio(p.sku, p.nombre) : "";
@@ -143,6 +144,7 @@
     window.productoAgotado = function (p) {
         if (!p) return false;
         var c = clavePrecioDe(p);
+        if (FORZADOS.has(c)) return true;            // la administradora lo marcó agotado (manda sobre Emprendered)
         if (DISPONIBLES_DIST.has(c)) return false;   // Emprendered lo tiene: disponible
         if (AGOTADOS_DIST.has(c)) return true;       // Emprendered no lo tiene: agotado
         return AGOTADOS.has(claveSku(p));            // productos propios: marca manual
@@ -153,6 +155,10 @@
         if (AGOTADOS_DIST.has(clave)) return "agotado";
         if (DISPONIBLES_DIST.has(clave)) return "disponible";
         return "";
+    };
+    // true si la administradora forzó este producto como agotado
+    window.glowForzadoAgotado = function (clave) {
+        return FORZADOS.has(String(clave || ""));
     };
 
     // Botón "Editar precio" debajo de la barra Disponible/Agotado (se ve solo en modo edición)
@@ -173,8 +179,9 @@
     }
 
     // Punto de conexión: más adelante Firebase llamará a esta función con la lista de SKUs agotados
-    window.glowActualizarAgotados = function (lista) {
+    window.glowActualizarAgotados = function (lista, forzados) {
         AGOTADOS = new Set((lista || []).map(function (s) { return String(s).trim().toUpperCase(); }));
+        FORZADOS = new Set((forzados || []).map(function (s) { return String(s); }));
         decorar();
     };
 
