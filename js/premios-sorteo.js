@@ -26,21 +26,6 @@ window.GLOW_PREMIOS = [
         "tipo": "uno",
         "productos": [
             {
-                "sku": "R-00012ML",
-                "nombre": "SMART WACHT GUS-16",
-                "sorpresa": true
-            },
-            {
-                "sku": "14554",
-                "nombre": "APPLE 1.1 AIRPODS PRO 2DA GENERACION ANC",
-                "sorpresa": true
-            },
-            {
-                "sku": "TG-00003R",
-                "nombre": "GAME RETRO 400 JUEGOS (2) JUGADORES",
-                "sorpresa": true
-            },
-            {
                 "sku": "TG-00001N",
                 "nombre": "MOUSE GAMER 3200 DPI",
                 "sorpresa": true
@@ -49,14 +34,6 @@ window.GLOW_PREMIOS = [
                 "sku": "TG-00022N",
                 "nombre": "BAFLE KOLEER ORIGINAL",
                 "sorpresa": true
-            },
-            {
-                "sku": "REF-54F88",
-                "nombre": "DIADEMA BLUETOOH B31"
-            },
-            {
-                "sku": "REF2154411",
-                "nombre": "PARLANTE OKOP KP-539"
             },
             {
                 "sku": "ER-1013",
@@ -76,26 +53,8 @@ window.GLOW_PREMIOS = [
                 "nombre": "BAFLE SMART SPEAKER APP"
             },
             {
-                "sku": "8497573",
-                "nombre": "KIT LABUBU",
-                "sorpresa": true
-            },
-            {
-                "sku": "REF-2059",
-                "nombre": "SMART WATCH S11 KZ-W42"
-            },
-            {
                 "sku": "REF-2052",
                 "nombre": "COMBO AIRPODS TWS-K30"
-            },
-            {
-                "sku": "TEC-00030",
-                "nombre": "SMARTWACHT SERIE 11 MINI",
-                "sorpresa": true
-            },
-            {
-                "sku": "REF-2068",
-                "nombre": "SMART WATCH + AUDIFONOS I20"
             },
             {
                 "sku": "REF-74605gg",
@@ -112,20 +71,44 @@ window.GLOW_PREMIOS = [
                 "nombre": "AIRPODS ORIGINALES ES56"
             },
             {
-                "sku": "migueltm",
-                "nombre": "PARLANTE KIMISO KMS-295"
-            },
-            {
-                "sku": "REF-2079",
-                "nombre": "SMARTWACHT ULTRA COMBO PRO"
-            },
-            {
                 "sku": "REF-2090",
                 "nombre": "TECLADO GAMER"
             },
             {
                 "sku": "REF-2108",
                 "nombre": "SMART WATCH ACE-180",
+                "sorpresa": true
+            },
+            {
+                "sku": "A-0004",
+                "nombre": "ANC AIRPODS PANTALLA TACTIL",
+                "sorpresa": true
+            },
+            {
+                "sku": "YOKI-ES33",
+                "nombre": "ORIGINAL AIRPODS ES53",
+                "sorpresa": true
+            },
+            {
+                "sku": "REF-2055",
+                "nombre": "AIRPODS ORIGINALES ES60"
+            },
+            {
+                "sku": "REF-2062",
+                "nombre": "SMART WATCH BIG 3",
+                "sorpresa": true
+            },
+            {
+                "sku": "ER-2192",
+                "nombre": "AUDIFONOS INALAMBRICOS CLIP-ON OKEY - YXG-30"
+            },
+            {
+                "sku": "REF-2043",
+                "nombre": "TRIPODE ESTABILIZADOR CELULAR AY49T"
+            },
+            {
+                "sku": "REF-74602gg",
+                "nombre": "CAMARA GO PRO HD 1080 SPORTS",
                 "sorpresa": true
             }
         ]
@@ -139,16 +122,6 @@ window.GLOW_PREMIOS = [
             {
                 "sku": "FIRMA-03",
                 "nombre": "HUGO BOSS 1.1 BOTTLED"
-            },
-            {
-                "sku": "REF-HBU-05",
-                "nombre": "HUGO BOSS AAA BOTTLED UNLIMITED",
-                "sorpresa": true
-            },
-            {
-                "sku": "REF-LAC-08",
-                "nombre": "AAA HOMBRE LACOSTE RED",
-                "sorpresa": true
             },
             {
                 "sku": "ERIK-10",
@@ -180,11 +153,6 @@ window.GLOW_PREMIOS = [
                 "sku": "DM1851N",
                 "nombre": "KAIROS ORIGINAL HOMBRE DM1851 NEGRO",
                 "sorpresa": true
-            },
-            {
-                "sku": "DM1851",
-                "nombre": "KAIROS ORIGINAL HOMBRE DM1851 ROJO",
-                "sorpresa": true
             }
         ]
     },
@@ -197,47 +165,43 @@ window.GLOW_PREMIOS = [
             {
                 "sku": "REF-474S",
                 "nombre": "CASIO TORNAZOL HOMBRE 474S"
-            },
-            {
-                "sku": "REF-F1564",
-                "nombre": "FOSIL HOMBRE CH1564",
-                "sorpresa": true
-            },
-            {
-                "sku": "REF-547",
-                "nombre": "CASIO HOMBRE 547"
             }
         ]
     },
     {
         "id": "p01",
         "seccion": "belleza",
-        "titulo": "Kit de barbería",
+        "titulo": "Máquina de afeitar",
         "tipo": "combo",
         "productos": [
             {
                 "sku": "REF-BARB-12",
                 "nombre": "MAQUINA DE AFEITAR ORIGINAL CH1"
-            },
-            {
-                "sku": "REF-AFEITADORADRAGON",
-                "nombre": "MAQUINA ELECTRICA AFEITADORA"
             }
         ],
-        "sorpresa": false
+        "sorpresa": true
     },
     {
         "id": "p02",
         "seccion": "belleza",
-        "titulo": "Kit facial Vitamina C",
-        "tipo": "combo",
+        "titulo": "Kit facial a tu elección",
+        "tipo": "uno",
         "productos": [
             {
                 "sku": "REF-GG5GG1F",
                 "nombre": "KIT FACIAL ORANGE X6 VITAMINA C"
+            },
+            {
+                "sku": "REF-BEL-53",
+                "nombre": "KIT FACIAL HIDRATANTE ANTI OXIDANTE VITAMINA C 6",
+                "sorpresa": true
+            },
+            {
+                "sku": "BELL_CON_BIO",
+                "nombre": "KIT FACIAL CONTROL LINEAS DE EXPRESION RETINOL BIOAQ",
+                "sorpresa": true
             }
-        ],
-        "sorpresa": false
+        ]
     },
     {
         "id": "p05",
@@ -245,10 +209,6 @@ window.GLOW_PREMIOS = [
         "titulo": "Combo cuidado capilar y sonrisa",
         "tipo": "combo",
         "productos": [
-            {
-                "sku": "REF-BEL-18",
-                "nombre": "SHAMPO PROFESIONAL ROMERO 500 ML"
-            },
             {
                 "sku": "REF-BEL-90",
                 "nombre": "ACONDICIONADOR CRECIMIENTO ROMERO"
@@ -263,32 +223,44 @@ window.GLOW_PREMIOS = [
     {
         "id": "p06",
         "seccion": "hogar",
-        "titulo": "Combo hogar práctico",
+        "titulo": "Dispensador de pasta dental",
         "tipo": "combo",
         "productos": [
             {
                 "sku": "DIS-PASTA",
                 "nombre": "DISPENSADOR PASTA DENTAL + PORTA CEPILLOS"
-            },
-            {
-                "sku": "50AW",
-                "nombre": "ASPIRADORA PORTABLE 3 EN 1 50AW"
             }
         ],
-        "sorpresa": false
+        "sorpresa": true
     },
     {
         "id": "p09",
         "seccion": "hogar",
-        "titulo": "Ventilador triple para carro",
-        "tipo": "combo",
+        "titulo": "Hogar a tu elección",
+        "tipo": "uno",
         "productos": [
             {
                 "sku": "REF-VENT360",
                 "nombre": "VENTILADOR TRIPLE PARA CARRO"
+            },
+            {
+                "sku": "SET-CUCHILLOS-X13",
+                "nombre": "SET CUCHILLOS X13 UND",
+                "sorpresa": true
+            },
+            {
+                "sku": "54187851",
+                "nombre": "SECADOR DE ROPA PORTATIL"
+            },
+            {
+                "sku": "REF-MP19",
+                "nombre": "MEGAFONO MP-19"
+            },
+            {
+                "sku": "ER-2156",
+                "nombre": "CORRAL PORTATIL PARA MASCOTAS"
             }
-        ],
-        "sorpresa": false
+        ]
     },
     {
         "id": "p10",
@@ -310,7 +282,7 @@ window.GLOW_PREMIOS = [
     {
         "id": "p03",
         "seccion": "papeleria",
-        "titulo": "Marcadores + organizador",
+        "titulo": "Marcadores + libro para colorear",
         "tipo": "combo",
         "productos": [
             {
@@ -318,28 +290,11 @@ window.GLOW_PREMIOS = [
                 "nombre": "X80 MARCADORES DOBLE PUNTA"
             },
             {
-                "sku": "ER-337",
-                "nombre": "SOPORTE DE CEPILLOS CON VENTOSA"
-            }
-        ],
-        "sorpresa": false
-    },
-    {
-        "id": "p11",
-        "seccion": "papeleria",
-        "titulo": "Combo arte y color",
-        "tipo": "combo",
-        "productos": [
-            {
-                "sku": "REF-SETARTESONIC",
-                "nombre": "SET ARTE METÁLICO"
-            },
-            {
                 "sku": "REF-S21",
                 "nombre": "LIBRO COLOREAR"
             }
         ],
-        "sorpresa": false
+        "sorpresa": true
     },
     {
         "id": "p08",
@@ -348,24 +303,20 @@ window.GLOW_PREMIOS = [
         "tipo": "combo",
         "productos": [
             {
-                "sku": "CHAM-01",
-                "nombre": "CHAMOY DULCE SALADO Y PICANTE"
+                "sku": "GOM-ACID",
+                "nombre": "GOMITAS ACIDAS X92 UND"
             },
             {
-                "sku": "GOM-CONO",
-                "nombre": "GOMAS CONO X60 UND"
+                "sku": "NACH-HOT",
+                "nombre": "NACHOS HOT-CHILLI X12 UND"
             },
             {
-                "sku": "PIT-MANGO",
-                "nombre": "PITILLO ACIDO MANGO X24 UND"
+                "sku": "MORA-YOG",
+                "nombre": "MORA YOGURT X100 UND"
             },
             {
-                "sku": "PIT-ENCH",
-                "nombre": "PITILLO ENCHILADO X24 UND"
-            },
-            {
-                "sku": "CHUP-30",
-                "nombre": "CHUPITOS X30 UND"
+                "sku": "COOL-MIEL",
+                "nombre": "COOL FRESH MIEL X12 UND (sobre de 4 UND)"
             }
         ],
         "sorpresa": false
@@ -421,15 +372,24 @@ window.GLOW_PREMIOS = [
         "sorpresa": true
     },
     {
-        "id": "p17",
-        "seccion": "streaming",
-        "titulo": "Combo streaming + IA",
+        "id": "p18",
+        "seccion": "moda",
+        "titulo": "Gorra Fox",
         "tipo": "combo",
         "productos": [
             {
-                "sku": "REF-5",
-                "nombre": "SPOTIFY ORIGINAL X30 DIAS"
-            },
+                "sku": "GOR_FOX",
+                "nombre": "GORRA FOX HOMBRE"
+            }
+        ],
+        "sorpresa": true
+    },
+    {
+        "id": "p17",
+        "seccion": "streaming",
+        "titulo": "Claude IA Pro",
+        "tipo": "combo",
+        "productos": [
             {
                 "sku": "REF-CLAUDE1D",
                 "nombre": "CLAUDE IA PRO X1 DISPOSITIVO"
